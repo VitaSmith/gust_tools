@@ -22,6 +22,18 @@ Utilities
 * `gust_enc`: Encode or decode a Gust `.e` archive.
 * `gust_ebm`: Convert a `.ebm` message file to or from an editable JSON file.
 
+Discontinuation Notice
+----------------------
+
+As of 2026-12-02, there will be **NO FURTHER UPDATES** for this project, which is hereby placed in archival/read-only mode.
+
+Considering that Gust has moved away from the easily editable PAK format for their newer games, that, in the age of AI, it
+has become a lot easier for people to develop their own modding tools and that life's too short anyway, I have taken the
+decision to stop all involvement in this project and leave it as is.
+
+As long as you respect the GPLv3 license, you are free to create and maintain your own clone or derivative works, but please
+understand that I will not answer any more requests related to these utilities.
+
 Notes
 -----
 
