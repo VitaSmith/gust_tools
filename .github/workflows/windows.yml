@@ -34,6 +34,10 @@ jobs:
         name: ${{ env.PROJECT_NAME }}
         path: ./x64/Release/*.exe
 
+    - name: Run tests
+      shell: cmd
+      run: test_g1t.cmd
+
     - name: Prepare release
       if: startsWith(github.ref, 'refs/tags/')
       run: |

@@ -1,10 +1,11 @@
 @rem This test script performs unpack and repack of G1T textures and
 @rem validates that the data matches.
-@rem The latest texture test files can be downloaded from:
-@rem https://github.com/VitaSmith/test_g1t/archive/refs/tags/2023-04-05.zip
+@rem The latest texture test files must first have been cloned into the
+@rem %G1T_DIR% folder from https://github.com/VitaSmith/test_g1t.git
 @rem
 @echo off
 setlocal EnableDelayedExpansion
+set G1T_DIR=test_g1t
 set EXT=g1t
 set TST=.test
 call build.cmd cmp
@@ -43,17 +44,17 @@ set list=^
   type_62_ps4_2
 
 for %%a in (%list%) do (
-  if exist %%a.%EXT%.bak move /y %%a.%EXT%.bak %%a.%EXT% >NUL 2>&1
+  if exist %G1T_DIR%\%%a.%EXT%.bak move /y %G1T_DIR%\%%a.%EXT%.bak %G1T_DIR%\%%a.%EXT% >NUL 2>&1
 )
 
 for %%a in (%list%) do (
-  echo | set /p PrintName=* %%a.%EXT%... 
-  if exist %%a.%EXT% (
-    gust_%EXT%.exe -y %%a.%EXT% >%TST% 2>&1
+  echo | set /p PrintName=* %%a.%EXT%...
+  if exist %G1T_DIR%\%%a.%EXT% (
+    gust_%EXT%.exe -y %G1T_DIR%\%%a.%EXT% >%TST% 2>&1
     if !ERRORLEVEL! neq 0 goto err
-    gust_%EXT%.exe -y %%a >%TST% 2>&1
+    gust_%EXT%.exe -y %G1T_DIR%\%%a >%TST% 2>&1
     if !ERRORLEVEL! neq 0 goto err
-    gust_cmp.exe %%a.%EXT% %%a.%EXT%.bak >%TST% 2>&1
+    gust_cmp.exe %G1T_DIR%\%%a.%EXT% %G1T_DIR%\%%a.%EXT%.bak >%TST% 2>&1
     if !ERRORLEVEL! neq 0 goto err
     echo 	[PASS]
   ) else (
@@ -62,6 +63,7 @@ for %%a in (%list%) do (
 )
 
 echo [ALL TESTS PASSED]
+set EXITCODE=0
 goto out
 
 :err
@@ -70,9 +72,11 @@ echo.
 echo ----------------------- FAILURE DATA -----------------------
 type %TST%
 echo ------------------------------------------------------------
+set EXITCODE=1
 
 :out
 for %%a in (%list%) do (
-  if exist %%a.%EXT%.bak move /y %%a.%EXT%.bak %%a.%EXT% >NUL 2>&1
+  if exist %G1T_DIR%\%%a.%EXT%.bak move /y %G1T_DIR%\%%a.%EXT%.bak %G1T_DIR%\%%a.%EXT% >NUL 2>&1
 )
 del /q %TST% >NUL 2>&1
+exit /b %EXITCODE%

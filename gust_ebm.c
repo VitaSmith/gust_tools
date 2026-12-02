@@ -154,7 +154,7 @@ int main_utf8(int argc, char** argv)
         }
 
         // Detect the length of the structure we will work with
-        uint32_t d1, d2;
+        uint32_t d1, d2 = 0;
         for (d1 = 0; d1 < array_size(duration1_length); d1++) {
             for (d2 = 0; d2 < array_size(duration2_length); d2++) {
                 uint32_t* p = (uint32_t*)&buf[sizeof(uint32_t)];

@@ -1,0 +1,3 @@
+[submodule "test_g1t"]
+	path = test_g1t
+	url = https://github.com/VitaSmith/test_g1t.git
